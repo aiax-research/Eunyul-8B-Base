@@ -8,7 +8,7 @@ Dept. of AI·BigData Engineering, Daejin University · DEEPDYNAMIC<br>
 <img width="1367" height="826" alt="647192084-2957cb9f-b463-4adb-ad02-1fd2dadd1d83" src="https://github.com/user-attachments/assets/71594ff6-b40d-4cfe-8f1d-0549fdc0620e" />
 
 
-**Eunyul** is an 8.39B-parameter Korean-specialized foundation language model, trained **entirely from scratch** by **DeepDynamic** and the **AI.AX Lab** at Daejin University.
+**Eunyul** is an 8.39B-parameter Korean-specialized foundation language model, trained **entirely from scratch** by **DeepDynamic** and the **AiAX Labs** at Daejin University.
 It is not derived from any existing model; the tokenizer, architecture, data pipeline and pretraining run are all our own.  
 
 This is the **base(pretrained) model**. It continues text; it is not instruction-tuned.  
@@ -20,7 +20,7 @@ This is the **base(pretrained) model**. It continues text; it is not instruction
 - **Independent lineage**. Random initialization, no inherited weights, no distillation.
 - **Deeper at the same weight**. Tying the input embedding and LM head saves about 0.5B parameters, which we reinvest in depth; 36 layers at Llama 3.1 8B's block weight.
 - **Korean-first tokenizer**. A 131,072-vocab BPE tokenizer built in-house on about 20GB of Korean text, reducing the token cost of agglutinative Korean.
-- **Korean Boosting Curriculum**. Training starts Englush-heavy to build general language and reasoning ability, then raises the Korean ratio stage by stage, peaking in the final LR-decay phase.
+- **Korean Boosting Curriculum**. Training starts English-heavy to build general language and reasoning ability, then raises the Korean ratio stage by stage, peaking in the final LR-decay phase.
 
 ### Model Details
 | Data | Values |
@@ -28,7 +28,7 @@ This is the **base(pretrained) model**. It continues text; it is not instruction
 | Architecture | Decoder-only Transformer, PreNorm(RMSNorm) |
 | Parameters | 8.39B |
 | Layers / Hidden / FFN | 36 / 4,096 / 14,336 (SwiGLU) |
-| Attention | GQA, 32 Query / 8 Key-value heads (head dim 128 ) , RoPE, QK-Norm |
+| Attention | GQA, 32 Query / 8 Key-value heads (head dim 128), RoPE, QK-Norm |
 | Embeddings | Input and output tied |
 | Vocabulary | 131,072 (BPE) |
 | Context length | 2,048 tokens |
@@ -47,7 +47,7 @@ Parameter budget vs. peers
 | Embeddings | **0.54B (tied)** | 1.05B | 1.24B |
 | Total | **8.39B** | 8.03B | 8.19B |
 
-Eunyul spends 93.6& of its parameters on Transformer blocks, combining Qwen3's depth with Llama 3.1's block width.
+Eunyul spends 93.6% of its parameters on Transformer blocks, combining Qwen3's depth with Llama 3.1's block width.
 
 ### Training
 | Data | Values |
@@ -63,7 +63,7 @@ Data was collected and cleaned with two in-house tools, **seia** (a Rust downloa
 
 ### Evaluation
 <img width="1685" height="746" alt="training-curves-en" src="https://github.com/user-attachments/assets/b709d754-de39-4d01-a617-8f980a0f0eef" />
-Results for `v0.1` (step 26,628, 87.3B tokens, 27.3% of the panned run);  
+Results for `v0.1` (step 26,628, 87.3B tokens, 27.3% of the planned run):  
 
 
 
@@ -71,7 +71,7 @@ Results for `v0.1` (step 26,628, 87.3B tokens, 27.3% of the panned run);
 |---|---|
 | Training loss | 1.15 |
 | Validation loss / perplexity | 2.902 / 18.22 |
-| Throughtput / MFU | 88.6K tokens/s / 30.4% |
+| Throughput / MFU | 88.6K tokens/s / 30.4% |
 | Gradient norm / Optimizer skip rate | 0.032 / 0% |
 
 Validation loss decreased monotonically with no divergence. Downstream benchmarks (KMMLU and others) are in progress and will be added here.  
@@ -90,18 +90,18 @@ Each version is tagged in this repository. `v1.0` is reserved for the completed 
 - **No alignment or safety tuning**. The model can produce inaccurate, biased, or inappropriate text. Apply your own safeguards before any user-facing deployment.
 - **Context** is limited to 2,048 tokens.
 
-### Citataion
+### Citation
 ```bibtex
 @inproceedings{seo2026eunyul,
     title        = {Eunyul - A Study on Building a Korean-Specialized Foundation Language Model},
     author       = {Seo, Junhyeok and Chung, Junyoung and Shin, Jihan and Choi, Hyerim and Yoo, Seungho and Jung, Jongjin},
-    booktitle    = {Conference on Infomation and Control Systems (CICS)},
+    booktitle    = {Conference on Information and Control Systems (CICS)},
     year         = {2026}
 }
 ```
 
 ### Follow-up Work
-```bibitex
+```bibtex
 @inproceedings{chung2026repetition,
     title        = {Analysis and Mitigation of Sentence-Level Repetition Loops in Supervised Fine-Tuning of a Lightweight Korean Language Model},
     author       = {Chung, Junyoung and Seo, Junhyeok and Yoo, Seungho and Lim, Jaechoon and Jung, Jongjin},
@@ -112,7 +112,7 @@ Each version is tagged in this repository. `v1.0` is reserved for the completed 
 @inproceedings{Ko2026onto,
     title        = {Performance Comparison of LLM Database Querying Using Automatically Generated Ontologies},
     author       = {Ko, Eunbi and Kim, Yeonju and Choi, Hyerim and Jung, Jongjin},
-    booktitle    = {Conference on Infomation and Control Systems (CICS)},
+    booktitle    = {Conference on Information and Control Systems (CICS)},
     year         = {2026}
 }
 
@@ -145,4 +145,4 @@ The model weights are released under CC-BY-NC-4.0 for research and other non-com
 
 ### Contact
 DeepDynamic : https://deepdynamic.dev/    
-AI.AX Labs : https://huggingface.co/aiax-labs
+AiAX Labs : https://huggingface.co/aiax-labs
