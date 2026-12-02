@@ -49,6 +49,66 @@ This is the **base (pretrained) model**. It continues text; it is not instructio
 
 Eunyul spends 93.6% of its parameters on Transformer blocks, combining Qwen3's depth with Llama 3.1's block width.
 
+## Quickstart
+
+The weights load with stock Hugging Face `transformers`; `trust_remote_code` is not needed.
+
+```bash
+pip install "transformers>=4.56" torch accelerate
+```
+
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model_id = "aiax-labs/Eunyul-8B-Base"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16, device_map="auto")
+
+prompt = "대한민국의 수도는"
+inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+outputs = model.generate(
+    **inputs,
+    max_new_tokens=128,
+    do_sample=True,
+    temperature=0.7,
+    top_p=0.9,
+    repetition_penalty=1.1,
+)
+print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+```
+
+For creative writing, give it the opening of a story and let it continue. This reuses `model` and `tokenizer` from above:
+
+```python
+prompt = "늦은 밤, 오래된 서점의 문을 열자"
+inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+outputs = model.generate(
+    **inputs,
+    max_new_tokens=128,
+    do_sample=True,
+    temperature=0.8,
+    top_p=0.95,
+    repetition_penalty=1.1,
+)
+print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+```
+
+### Serving with vLLM
+
+```bash
+pip install vllm
+vllm serve aiax-labs/Eunyul-8B-Base --dtype bfloat16 --max-model-len 2048
+```
+
+Use the completions endpoint (`/v1/completions`) with a plain-text `prompt`, not the chat endpoint.
+
+### Notes
+- **Plain-text prompts.** This is a base model: give it the beginning of a text and it continues. It is not instruction-tuned, so `apply_chat_template` and chat endpoints do not make it a chat model; fine-tune first.
+- **Memory.** The bf16 weights are about 16.8 GB, so the model runs unquantized on a single 24 GB GPU; we measured 26–33 tokens/s on one RTX 4090. On a GPU with less memory, `device_map="auto"` offloads layers to CPU RAM, which works but is slower.
+- **Context.** The prompt plus generated tokens must fit in 2,048 tokens.
+- **Repetition.** This intermediate checkpoint may repeat phrases (see [Limitations](#intended-use-and-limitations)); a `repetition_penalty` around 1.1–1.2 can help.
+
 ## Training
 | Item | Value |
 |---|---|
