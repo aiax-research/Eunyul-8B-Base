@@ -1,15 +1,3 @@
----
-license: cc-by-nc-4.0
-language:
-  - ko
-  - en
-pipeline_tag: text-generation
-tags:
-  - korean
-  - pretrained
-  - base-model
-  - from-scratch
----
 # Eunyul-8B-Base (은율)
 
 **Junhyeok Seo\*, Junyoung Chung\*, Jihan Shin\*, Hyerim Choi\*, Seungho Yoo\*, Jongjin Jung†**<br>
