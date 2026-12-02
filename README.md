@@ -201,4 +201,4 @@ The model weights are released under [CC-BY-NC-4.0](https://creativecommons.org/
 
 ## Contact
 - DeepDynamic: https://deepdynamic.dev/
-- AiAX Labs: https://huggingface.co/aiax-labs
+- AiAX Labs: https://huggingface.co/aiax-lab
